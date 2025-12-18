@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Go
+bin/
+orchestrator-go/orchestrator-go # il binario compilato
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+
+# Docker
+.docker/
