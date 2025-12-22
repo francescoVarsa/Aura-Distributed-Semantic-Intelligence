@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package processor;
+
+// Option for the Go package path
+option go_package = "services/orchestrator-go/proto;proto";
+
+// The service that the Python worker will implement
+service DocumentProcessor {
+    // Converts text into a vector (Embedding)
+    rpc GenerateEmbeddings (EmbedRequest) returns (EmbedResponse);
+    
+    // Quick text analysis (e.g., to extract keywords)
+    rpc SummarizeText (SummaryRequest) returns (SummaryResponse);
+}
+
+message EmbedRequest {
+    string content = 1;
+}
+
+message EmbedResponse {
+    repeated float vectors = 1;
+}
+
+message SummaryRequest {
+    string content = 1;
+}
+
+message SummaryResponse {
+    string summary = 1;
+}
+
+service AI {
+  rpc GenerateEmbeddings(EmbedRequest) returns (EmbedResponse);
+  // Nuovo metodo per generare la risposta finale
+  rpc GenerateAnswer(AnswerRequest) returns (stream AnswerResponse);
+}
+
+message AnswerRequest {
+  string query = 1;
+  repeated string context = 2; // Lista dei chunk trovati nel DB
+}
+
+message AnswerResponse {
+  string answer = 1;
+}

@@ -1,0 +1,30 @@
+services:
+  db:
+    # Usiamo l'immagine ufficiale che include già l'estensione per i vettori
+    image: pgvector/pgvector:pg16 
+    container_name: aura_vector_db
+    ports:
+      - "5432:5432" # Collega la porta 5432 del container alla porta 5432 del tuo PC
+    environment:
+      - POSTGRES_DB=aura_db       # Nome del database
+      - POSTGRES_USER=user         # Username per l'accesso
+      - POSTGRES_PASSWORD=password # Password per l'accesso
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Serve a non perdere i dati quando spegni il container
+  
+
+  ollama:
+    build:
+      context: ./ollama
+      dockerfile: Dockerfile.ollama
+    container_name: aura-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+    # needs a script maybe can be done in a dockerile docker exec -it aura-ollama ollama run phi3
+
+volumes:
+  pgdata:
+  ollama_data:

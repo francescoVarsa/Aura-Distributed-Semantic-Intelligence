@@ -1,0 +1,9 @@
+FROM ollama/ollama:latest
+
+# Aggiorniamo il sistema operativo interno per risolvere le vulnerabilità note
+RUN apt-get update && apt-get upgrade -y && apt-get clean
+
+# Procediamo con il download del modello
+RUN nohup bash -c "ollama serve &" && \
+    sleep 5 && \
+    ollama pull phi3
